@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-numeric {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* Brand colors */
+    --primary: 221 64% 33%; /* #1E3A8A */
+    --primary-foreground: 0 0% 100%;
+    --accent: 199 89% 48%; /* #0EA5E9 */
+    --accent-foreground: 0 0% 100%;
+    --success: 142 71% 36%; /* #16A34A */
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%; /* #F59E0B */
+    --warning-foreground: 0 0% 100%;
+    --danger: 0 73% 51%; /* #DC2626 */
+    --danger-foreground: 0 0% 100%;
+    --destructive: 0 73% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Slate scale (Tailwind defaults) */
+    --slate-50: 210 40% 98%;
+    --slate-100: 210 40% 96%;
+    --slate-200: 214 32% 91%;
+    --slate-300: 213 27% 84%;
+    --slate-400: 215 20% 65%;
+    --slate-500: 215 16% 47%;
+    --slate-600: 215 19% 35%;
+    --slate-700: 215 25% 27%;
+    --slate-800: 217 33% 17%;
+    --slate-900: 222 47% 11%;
+    --slate-950: 229 84% 5%;
+
+    /* Semantic tokens — light mode */
+    --background: var(--slate-50);
+    --foreground: var(--slate-900);
+    --card: 0 0% 100%;
+    --card-foreground: var(--slate-900);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--slate-900);
+    --secondary: var(--slate-100);
+    --secondary-foreground: var(--slate-900);
+    --muted: var(--slate-100);
+    --muted-foreground: var(--slate-500);
+    --border: var(--slate-200);
+    --input: var(--slate-200);
+    --ring: var(--primary);
+    --chart-1: 199 89% 48%;
+    --chart-2: 142 71% 36%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 221 64% 33%;
+    --chart-5: 0 73% 51%;
+    --radius: 0.75rem; /* 12px */
+    --sidebar: var(--slate-50);
+    --sidebar-foreground: var(--slate-700);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: var(--slate-100);
+    --sidebar-accent-foreground: var(--slate-900);
+    --sidebar-border: var(--slate-200);
+    --sidebar-ring: var(--accent);
+  }
+
+  .dark {
+    /* Brand colors stay consistent; foregrounds adjusted for dark surfaces */
+    --primary: 221 64% 33%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+    --success: 142 71% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --danger: 0 73% 51%;
+    --danger-foreground: 0 0% 100%;
+    --destructive: 0 73% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Semantic tokens — dark mode */
+    --background: var(--slate-950);
+    --foreground: var(--slate-50);
+    --card: var(--slate-900);
+    --card-foreground: var(--slate-50);
+    --popover: var(--slate-900);
+    --popover-foreground: var(--slate-50);
+    --secondary: var(--slate-800);
+    --secondary-foreground: var(--slate-50);
+    --muted: var(--slate-800);
+    --muted-foreground: var(--slate-400);
+    --border: var(--slate-800);
+    --input: var(--slate-800);
+    --ring: var(--accent);
+    --chart-1: 199 89% 48%;
+    --chart-2: 142 71% 36%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 221 64% 45%;
+    --chart-5: 0 73% 51%;
+    --sidebar: var(--slate-900);
+    --sidebar-foreground: var(--slate-50);
+    --sidebar-primary: var(--accent);
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: var(--slate-800);
+    --sidebar-accent-foreground: var(--slate-50);
+    --sidebar-border: var(--slate-800);
+    --sidebar-ring: var(--accent);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-body text-foreground antialiased;
+  }
+
+  h1 {
+    @apply text-page-title;
+  }
+
+  h2 {
+    @apply text-section-header;
+  }
+}
