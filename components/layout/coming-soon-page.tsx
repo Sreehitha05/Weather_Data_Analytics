@@ -15,12 +15,10 @@ export function ComingSoonPage({ title, description, icon: Icon = Sparkles }: Co
           <Icon className="h-7 w-7" />
         </div>
         <div className="space-y-2">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Coming soon</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Demo preview</p>
           <h1 className="text-2xl font-semibold text-foreground">{title}</h1>
-          <p className="text-sm text-muted-foreground">This module is under development.</p>
-          <p className="text-sm text-muted-foreground">
-            {description ?? "This section is being prepared for the next release."}
-          </p>
+          <p className="text-sm text-muted-foreground">{description ?? "This section is being prepared for the next release."}</p>
+          <p className="text-sm text-muted-foreground">To view more, please <a href="/login" className="text-accent underline">sign in</a> or <a href="/register" className="text-accent underline">create an account</a>.</p>
         </div>
       </div>
     </div>

@@ -22,6 +22,10 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getCurrentUser, logout } from "@/lib/auth";
+import { useRouter } from "next/navigation";
+
+const authRoutes = ['/login', '/register'];
 
 type BreadcrumbItem = {
   label: string;
@@ -77,6 +81,7 @@ function PageTransition({ children }: { children: ReactNode }) {
 
 export function AppShell({ children, breadcrumbItems }: AppShellProps) {
   const pathname = usePathname();
+  const isAuthRoute = authRoutes.includes(pathname);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -85,11 +90,23 @@ export function AppShell({ children, breadcrumbItems }: AppShellProps) {
   });
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
+  const router = useRouter();
+  const [currentUser, setCurrentUser] = useState<{ name?: string; username?: string } | null>(null);
+
   useEffect(() => {
     const storedTheme = window.localStorage.getItem("theme");
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const shouldUseDark = storedTheme ? storedTheme === "dark" : prefersDark;
     setIsDarkMode(shouldUseDark);
+  }, []);
+
+  useEffect(() => {
+    try {
+      const u = getCurrentUser();
+      setCurrentUser(u ? { name: u.name, username: u.username } : null);
+    } catch {
+      setCurrentUser(null);
+    }
   }, []);
 
   useEffect(() => {
@@ -172,6 +189,14 @@ export function AppShell({ children, breadcrumbItems }: AppShellProps) {
     </>
   );
 
+  if (isAuthRoute) {
+    return (
+      <div className="min-h-screen bg-background text-foreground">
+        {children}
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="flex min-h-screen">
@@ -241,26 +266,24 @@ export function AppShell({ children, breadcrumbItems }: AppShellProps) {
                 </button>
 
                 <div className="relative">
-                  <button
-                    type="button"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent"
-                    onClick={() => setIsProfileOpen((value) => !value)}
-                    aria-label="Open profile menu"
-                  >
-                    JS
-                  </button>
+                  {currentUser ? (
+                    <>
+                      <button type="button" className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent" onClick={() => setIsProfileOpen((value) => !value)} aria-label="Open profile menu">
+                        {currentUser.name ? currentUser.name.split(" ").map((p) => p[0]).slice(0,2).join("").toUpperCase() : (currentUser.username ? currentUser.username.slice(0,2).toUpperCase() : 'JS')}
+                      </button>
 
-                  {isProfileOpen && (
-                    <div className="absolute right-0 top-full z-40 mt-2 w-44 rounded-xl border border-border/70 bg-card p-2 shadow-lg">
-                      <button type="button" className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">
-                        Profile
-                      </button>
-                      <button type="button" className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">
-                        Settings
-                      </button>
-                      <button type="button" className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">
-                        Logout
-                      </button>
+                      {isProfileOpen && (
+                        <div className="absolute right-0 top-full z-40 mt-2 w-44 rounded-xl border border-border/70 bg-card p-2 shadow-lg">
+                          <button type="button" onClick={() => { setIsProfileOpen(false); router.push('/profile'); }} className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">Profile</button>
+                          <button type="button" onClick={() => { setIsProfileOpen(false); router.push('/settings'); }} className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">Settings</button>
+                          <button type="button" onClick={() => { logout(); setIsProfileOpen(false); alert('Signed out'); router.push('/login'); }} className="flex w-full items-center rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">Logout</button>
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <Link href="/login" className="rounded-md px-3 py-1 text-sm font-medium text-foreground hover:bg-muted">Sign in</Link>
+                      <Link href="/register" className="rounded-md bg-accent px-3 py-1 text-sm font-medium text-white">Register</Link>
                     </div>
                   )}
                 </div>

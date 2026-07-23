@@ -1,12 +1,25 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth";
+
 export default function Home() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const user = getCurrentUser();
+    if (user) {
+      router.push("/dashboard");
+    } else {
+      router.push("/login");
+    }
+  }, [router]);
+
   return (
-    <div className="flex min-h-[70vh] items-center justify-center rounded-card border border-dashed border-border/70 bg-card/80 p-8 text-center shadow-sm">
-      <div className="max-w-md space-y-3">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Home workspace</p>
-        <h1 className="text-2xl font-semibold text-foreground">Your dashboard shell is ready.</h1>
-        <p className="text-sm text-muted-foreground">
-          The main navigation, topbar, and breadcrumb strip are now rendered around a blank content canvas.
-        </p>
+    <div className="flex min-h-screen items-center justify-center">
+      <div className="text-center">
+        <p className="text-muted-foreground">Redirecting...</p>
       </div>
     </div>
   );
