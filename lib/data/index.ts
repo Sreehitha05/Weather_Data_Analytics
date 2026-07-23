@@ -35,14 +35,14 @@ function delay(ms: number): Promise<void> {
 }
 
 export async function getDashboardKPIs(): Promise<WeatherKPI[]> {
-  await delay(380);
+  await delay(100);
   return MOCK_KPIS;
 }
 
 export async function getTemperatureTrend(
   range: string
 ): Promise<TimeSeriesPoint[]> {
-  await delay(420);
+  await delay(100);
   return getMockTemperatureTrend(range);
 }
 
@@ -52,16 +52,16 @@ export async function getStateMapData(metric: string): Promise<StateMapData[]> {
 }
 
 export async function getRecentAlerts(): Promise<AlertItem[]> {
-  await delay(310);
+  await delay(100);
   return MOCK_ALERTS;
 }
 
 export async function getAIInsights(): Promise<InsightItem[]> {
-  await delay(460);
+  await delay(100);
   return MOCK_INSIGHTS;
 }
 
 export async function getRecentUploads(): Promise<UploadRecord[]> {
-  await delay(340);
+  await delay(100);
   return MOCK_UPLOADS;
 }

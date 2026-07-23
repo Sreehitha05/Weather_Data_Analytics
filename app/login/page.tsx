@@ -1,11 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
 import { loginUser } from "@/lib/auth";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -13,53 +13,59 @@ export default function LoginPage() {
     e.preventDefault();
     try {
       loginUser(username.trim(), password);
-      alert("Logged in — redirecting to dashboard");
-      router.push("/dashboard");
+      window.location.href = "/dashboard";
     } catch (err: unknown) {
       alert(err instanceof Error ? err.message : "Login failed");
     }
   }
 
   return (
-    <div className="space-y-6">
-      <div className="text-center space-y-2">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-sm font-semibold text-accent mx-auto">
-          IMD
+    <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center">
+      <Card className="w-full max-w-md overflow-hidden border border-border/70 bg-card shadow-lg">
+        <div className="bg-gradient-to-r from-sky-600 via-cyan-500 to-blue-500 px-8 py-10 text-center text-white">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-3xl bg-white/15 text-lg font-semibold tracking-[0.1em]">IMD</div>
+          <CardTitle className="text-3xl text-white">Welcome back</CardTitle>
+          <p className="mt-2 text-sm text-slate-100/80">Sign in to explore weather analytics with real-time charts and insights.</p>
         </div>
-        <h2 className="text-2xl font-semibold text-foreground">Sign in</h2>
-        <p className="text-sm text-muted-foreground">Enter your credentials to access the dashboard</p>
-      </div>
-      
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium text-foreground mb-1.5">Username</label>
-          <input 
-            value={username} 
-            onChange={(e) => setUsername(e.target.value)} 
-            className="w-full rounded-lg border border-border/70 bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all" 
-            placeholder="Enter your username"
-          />
-        </div>
+        <CardContent className="space-y-6 px-8 py-8">
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-2">Username</label>
+              <input
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="w-full rounded-2xl border border-border/70 bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all"
+                placeholder="demo"
+              />
+            </div>
 
-        <div>
-          <label className="block text-sm font-medium text-foreground mb-1.5">Password</label>
-          <input 
-            type="password" 
-            value={password} 
-            onChange={(e) => setPassword(e.target.value)} 
-            className="w-full rounded-lg border border-border/70 bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all" 
-            placeholder="Enter your password"
-          />
-        </div>
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-2">Password</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full rounded-2xl border border-border/70 bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all"
+                placeholder="demo"
+              />
+            </div>
 
-        <div className="flex items-center justify-between pt-2">
-          <button className="w-full rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white hover:bg-accent/90 transition-colors" type="submit">Sign in</button>
-        </div>
-        
-        <div className="text-center">
-          <a href="/register" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Don&apos;t have an account? Create account</a>
-        </div>
-      </form>
+            <button
+              type="submit"
+              className="w-full rounded-2xl bg-accent px-4 py-3 text-sm font-semibold text-white shadow-md shadow-accent/10 transition hover:bg-accent/90"
+            >
+              Sign in
+            </button>
+          </form>
+
+          <div className="text-center text-sm text-muted-foreground">
+            Don&apos;t have an account?{' '}
+            <Link href="/register" className="font-medium text-accent hover:text-accent/80">
+              Create account
+            </Link>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

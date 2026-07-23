@@ -25,7 +25,6 @@ import { cn } from "@/lib/utils";
 import { getCurrentUser, logout } from "@/lib/auth";
 import { useRouter } from "next/navigation";
 
-const authRoutes = ['/login', '/register'];
 
 type BreadcrumbItem = {
   label: string;
@@ -81,7 +80,6 @@ function PageTransition({ children }: { children: ReactNode }) {
 
 export function AppShell({ children, breadcrumbItems }: AppShellProps) {
   const pathname = usePathname();
-  const isAuthRoute = authRoutes.includes(pathname);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -188,14 +186,6 @@ export function AppShell({ children, breadcrumbItems }: AppShellProps) {
       </div>
     </>
   );
-
-  if (isAuthRoute) {
-    return (
-      <div className="min-h-screen bg-background text-foreground">
-        {children}
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
